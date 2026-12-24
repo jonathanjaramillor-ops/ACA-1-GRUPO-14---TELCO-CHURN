@@ -8,11 +8,11 @@ st.set_page_config(page_title="Predicción de Churn - Telco", page_icon="📊", 
 
 @st.cache_resource
 def cargar_modelos():
-    preprocessor = joblib.load("models/preprocessor.joblib")
-    log_model = joblib.load("models/logistic_model.joblib")
-    xgb_model = joblib.load("models/xgboost_model.joblib")
-    mlp_model = tf.keras.models.load_model("models/mlp_model.keras")
-    metricas = pd.read_csv("models/metricas_comparativas.csv")
+    preprocessor = joblib.load("preprocessor.joblib")
+    log_model = joblib.load("logistic_model.joblib")
+    xgb_model = joblib.load("xgboost_model.joblib")
+    mlp_model = tf.keras.models.load_model("mlp_model.keras")
+    metricas = pd.read_csv("metricas_comparativas.csv")
     return preprocessor, log_model, xgb_model, mlp_model, metricas
 
 preprocessor, log_model, xgb_model, mlp_model, metricas = cargar_modelos()
